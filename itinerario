@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Saaardegna On The Road</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { width: 100%; height: 100dvh; background-color: #000; font-family: 'Outfit', sans-serif; overflow: hidden; }
+.slides-wrapper { width: 100%; max-width: 500px; height: 100dvh; margin: 0 auto; overflow-y: scroll; scroll-snap-type: y mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+.slide-container { width: 100%; height: 100dvh; scroll-snap-align: start; position: relative; display: flex; flex-direction: column; color: #fff; padding: 25px 20px calc(25px + env(safe-area-inset-bottom, 15px)) 20px; overflow: hidden; }
+.content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+.top-section { display: flex; flex-direction: column; }
+.bg-default { background: linear-gradient(135deg, #111 0%, #222 100%); position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+@keyframes dynamicPanZoom {
+0% { transform: scale(1.1) translate(0, 0); }
+50% { transform: scale(1.23) translate(-2.5%, -1.5%); }
+100% { transform: scale(1.1) translate(0, 0); }
+}
+.bg-image {
+position: absolute;
+top: -5%;
+left: -5%;
+width: 110%;
+height: 110%;
+object-fit: cover;
+z-index: 0;
+transition: opacity 1s ease;
+opacity: 0;
+animation: dynamicPanZoom 8s ease-in-out infinite;
+}
+.bg-image.loaded { opacity: 1; }
+.header { display: flex; justify-content: space-between; align-items: center; }
+.badge { background: #FFD700; color: #000; padding: 6px 15px; border-radius: 50px; font-weight: 700; font-size: 12px; text-transform: uppercase; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+.brand { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 14px; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.9); }
+.brand span { color: #FFD700; }
+h1 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 54px; line-height: 0.9; text-transform: uppercase; text-shadow: 0 2px 15px rgba(0,0,0,0.95), 0 4px 25px rgba(0,0,0,0.7); }
+.day-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 36px; line-height: 1.1; margin-bottom: 5px; text-shadow: 0 2px 10px rgba(0,0,0,0.95); }
+.photo-ref {
+font-size: 12px;
+color: rgba(255, 255, 255, 0.7);
+text-align: left;
+margin-top: 15px;
+display: inline-flex;
+align-items: center;
+gap: 8px;
+font-weight: 500;
+text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+.photo-ref i { color: #FFD700; font-size: 13px; }
+.info-card .photo-ref {
+color: rgba(255, 255, 255, 0.85);
+padding-bottom: 10px;
+border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+margin-bottom: 12px;
+margin-top: 0;
+display: flex;
+text-shadow: none;
+width: 100%;
+}
+.info-card { background: rgba(0, 0, 0, 0.15); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 25px; padding: 20px; margin: 15px 0 0 0; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.metrics { display: flex; justify-content: space-between; border-bottom: none; padding-bottom: 4px; margin-bottom: 10px; }
+.m-item { display: flex; flex-direction: column; }
+.m-label { font-size: 10px; text-transform: uppercase; color: #FFD700; font-weight: 600; }
+.m-val { font-size: 20px; font-weight: 600; }
+.timeline { list-style: none; font-size: 14px; }
+.timeline li { margin-bottom: 10px; display: flex; gap: 10px; align-items: flex-start;}
+.timeline li i { color: #FFD700; font-size: 12px; min-width: 15px; margin-top: 4px; }
+.maps-btn { background: #FFD700; color: #000; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 15px; border-radius: 18px; font-weight: 700; font-size: 14px; margin-top: 4px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
+</style>
+<script>
+function imageLoaded(imgElement) { imgElement.classList.add('loaded'); }
+function imageError(imgElement) { imgElement.style.display = 'none'; }
+</script>
+</head>
+<body>
+<div class="slides-wrapper">
+<!-- COPERTINA -->
+<div class="slide-container">
+<div class="bg-default"></div>
+<img class="bg-image" src="https://images.unsplash.com/photo-1754911415918-d5bbd505da1d?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Cala Goloritzè" onload="imageLoaded(this)" onerror="imageError(this)">
+<div class="content">
+<div class="top-section">
+<div class="header">
+<div class="badge">Estate 2026</div>
+<div class="brand">Saaardegna<span>OnTheRoad</span></div>
+</div>
+<h1 style="margin-top: 40px; margin-bottom: 0;">SAAARDEGNA
+ON THE
+ROAD</h1>
+</div>
+<div class="bottom-section" style="display: flex; flex-direction: column; align-items: flex-start;">
+<div class="photo-ref" style="margin-top: 0; margin-bottom: 6px; width: 100%; justify-content: flex-start;">
+<i class="fa-solid fa-camera-retro"></i>
+<span>Curve da drizzare</span>
+</div>
+<a href="https://www.google.com/maps/dir/Bolsena/Olbia/Alghero/Cagliari/Arbatax/Olbia/Bolsena" target="_blank" class="maps-btn" style="width: 100%;">
+<i class="fa-solid fa-map-location-dot"></i> Google Maps
+</a>
+</div>
+</div>
+</div>
+<!-- TAPPA ZERO -->
+<div class="slide-container">
+<div class="bg-default"></div>
+<img class="bg-image" src="https://images.unsplash.com/photo-1628503172677-7177af7aea9e?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Traghetto" onload="imageLoaded(this)" onerror="imageError(this)">
+<div class="content">
+<div class="top-section">
+<div class="header">
+<div class="badge">Tappa zero • DOM 21 GIU</div>
+<div class="brand">Saaardegna<span>OnTheRoad</span></div>
+</div>
+<div style="margin-top: 20px;">
+<h2 class="day-title">Si parte</h2>
+</div>
+</div>
+<div class="bottom-section">
+<div class="info-card">
+<div class="metrics">
+<div class="m-item"><span class="m-label">KM</span><span class="m-val">96</span></div>
+<div class="m-item"><span class="m-label">DURATA</span><span class="m-val">1h e 30min</span></div>
+</div>
+<div class="photo-ref">
+<i class="fa-solid fa-camera-retro"></i>
+<span>Il traghetto pronto alla traversata</span>
+</div>
+<ul class="timeline">
+<li><i class="fa-solid fa-location-dot"></i> Bolsena, 01023 VT</li>
+<li><i class="fa-solid fa-anchor"></i> Porto di Civitavecchia, E840, 00053 Civitavecchia RM</li>
+<li><i class="fa-solid fa-ship"></i> Porto di Olbia, Banchina Isola Bianca, 07026 Olbia OT</li>
+</ul>
+</div>
+<a href="https://www.google.it/maps/dir/Bolsena,+01023+VT/Porto+di+Olbia,+Banchina+Isola+Bianca,+07026+Olbia+OT/Civitavecchia+Port,+00053+Civitavecchia+RM/@41.7776151,9.4884299,414965m/data=!3m2!1e3!4b1!4m20!4m19!1m5!1m1!1s0x13292c2196c13ab7:0xb4f9de818d893a92!2m2!1d11.9864769!2d42.6440887!1m5!1m1!1s0x12d94a7e8612421b:0xb75821bad042bbae!2m2!1d9.5216542!2d40.9235994!1m5!1m1!1s0x1328bcb6059c48d9:0x31bbfa1196dad91d!2m2!1d11.7756793!2d42.1062152!3e0" target="_blank" class="maps-btn">
+<i class="fa-solid fa-map-location-dot"></i> Google Maps
+</a>
+</div>
+</div>
+</div>
+<!-- TAPPA UNO -->
+<div class="slide-container">
+<div class="bg-default"></div>
+<img class="bg-image" src="https://images.unsplash.com/photo-1594064732890-78216400461b?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Alghero" onload="imageLoaded(this)" onerror="imageError(this)">
+<div class="content">
+<div class="top-section">
+<div class="header">
+<div class="badge">Tappa uno • LUN 22 GIU</div>
+<div class="brand">Saaardegna<span>OnTheRoad</span></div>
+</div>
+<div style="margin-top: 20px;">
+<h2 class="day-title">Verso Alghero</h2>
+</div>
+</div>
+<div class="bottom-section">
+<div class="info-card">
+<div class="metrics">
+<div class="m-item"><span class="m-label">KM</span><span class="m-val">138</span></div>
+<div class="m-item"><span class="m-label">DURATA</span><span class="m-val">1h e 50min</span></div>
+</div>
+<div class="photo-ref">
+<i class="fa-solid fa-camera-retro"></i>
+<span>I suggestivi Bastioni di Alghero bagnati dal sole</span>
+</div>
+<ul class="timeline">
+<li><i class="fa-solid fa-ship"></i> Porto di Olbia, Banchina Isola Bianca, 07026 Olbia OT</li>
+<li><i class="fa-solid fa-location-dot"></i> Alghero, Città metropolitana di Sassari</li>
+</ul>
+</div>
+<a href="https://www.google.it/maps/dir/Porto+di+Olbia,+Banchina+Isola+Bianca,+07026+Olbia+OT/Alghero,+Citt%C3%A0+metropolitana+di+Sassari/@40.7418524,8.5889034,105400m/data=!3m2!1e3!4b1!4m14!4m13!1m5!1m1!1s0x12d94a7e8612421b:0xb75821bad042bbae!2m2!1d9.5216542!2d40.9235994!1m5!1m1!1s0x12dcf1ef75c50c05:0x2b9298429f4a8b50!2m2!1d8.319107!2d40.5582971" target="_blank" class="maps-btn">
+<i class="fa-solid fa-map-location-dot"></i> Google Maps
+</a>
+</div>
+</div>
+</div>
+<!-- TAPPA DUE -->
+<div class="slide-container">
+<div class="bg-default"></div>
+<img class="bg-image" src="https://images.unsplash.com/photo-1610560984518-8efe92d0c615?q=80&w=1173&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Bosa" onload="imageLoaded(this)" onerror="imageError(this)">
+<div class="content">
+<div class="top-section">
+<div class="header">
+<div class="badge">Tappa due • MAR 23 GIU</div>
+<div class="brand">Saaardegna<span>OnTheRoad</span></div>
+</div>
+<div style="margin-top: 20px;">
+<h2 class="day-title">Discesa a Sud</h2>
+</div>
+</div>
+<div class="bottom-section">
+<div class="info-card">
+<div class="metrics">
+<div class="m-item"><span class="m-label">KM</span><span class="m-val">230</span></div>
+<div class="m-item"><span class="m-label">DURATA</span><span class="m-val">4h</span></div>
+</div>
+<div class="photo-ref">
+<i class="fa-solid fa-camera-retro"></i>
+<span>624 gradini verso le Grotte di Nettuno</span>
+</div>
+<ul class="timeline">
+<li><i class="fa-solid fa-location-dot"></i> Alghero, Città metropolitana di Sassari</li>
+<li><i class="fa-solid fa-water"></i> Grotta di Nettuno, Strada Provinciale 55, 07041 Alghero SS</li>
+<li><i class="fa-solid fa-mountain"></i> Bosa, 09089 OR</li>
+<li><i class="fa-solid fa-location-dot"></i> Cagliari, Città metropolitana di Cagliari</li>
+</ul>
+</div>
+<a href="https://www.google.it/maps/dir/Alghero,+Citt%C3%A0+metropolitana+di+Sassari/Bosa,+09089+OR/Cagliari,+Citt%C3%A0+metropolitana+di+Cagliari" target="_blank" class="maps-btn">
+<i class="fa-solid fa-map-location-dot"></i> Google Maps
+</a>
+</div>
+</div>
+</div>
+<!-- TAPPA TRE -->
+<div class="slide-container">
+<div class="bg-default"></div>
+<img class="bg-image" src="https://media.istockphoto.com/id/2167622242/it/foto/miniera-di-porto-flavia-in-mezzo-alla-scogliera-a-masua-in-sardegna-con-un-uomo.jpg?s=2048x2048&w=is&k=20&c=l_e5CCNI22JVLIaUh77LN7k-ZnLjh8k0KKaSDEI72Xc=" alt="Porto Flavia" onload="imageLoaded(this)" onerror="imageError(this)">
+<div class="content">
+<div class="top-section">
+<div class="header">
+<div class="badge">Tappa tre • MER 24 GIU</div>
+<div class="brand">Saaardegna<span>OnTheRoad</span></div>
+</div>
+<div style="margin-top: 20px;">
+<h2 class="day-title">Miniere e Mare</h2>
+</div>
+</div>
+<div class="bottom-section">
+<div class="info-card">
+<div class="metrics">
+<div class="m-item"><span class="m-label">KM</span><span class="m-val">250</span></div>
+<div class="m-item"><span class="m-label">DURATA</span><span class="m-val">4h e 20min</span></div>
+</div>
+<div class="photo-ref">
+<i class="fa-solid fa-camera-retro"></i>
+<span>L'affascinante imbocco a picco sul mare di Porto Flavia</span>
+</div>
+<ul class="timeline">
+<li><i class="fa-solid fa-location-dot"></i> Cagliari, Città metropolitana di Cagliari</li>
+<li><i class="fa-solid fa-door-open"></i> Galleria Henry, Via Pranu Sartu, 09010 Buggerru CI</li>
+<li><i class="fa-solid fa-landmark"></i> Porto Flavia, Frazione Masua, 09016 Masua CI</li>
+<li><i class="fa-solid fa-umbrella-beach"></i> Porto Pino, 09010 CI</li>
+<li><i class="fa-solid fa-sun"></i> Chia, 09010 CA</li>
+<li><i class="fa-solid fa-location-dot"></i> Cagliari, Città metropolitana di Cagliari</li>
+</ul>
+</div>
+<a href="https://www.google.it/maps/dir/Cagliari,+Citt%C3%A0+metropolitana+di+Cagliari/Porto+Pino,+09010+CI/Chia,+09010+CA/Cagliari,+Citt%C3%A0+metropolitana+di+Cagliari" target="_blank" class="maps-btn">
+<i class="fa-solid fa-map-location-dot"></i> Google Maps
+</a>
+</div>
+</div>
+</div>
+<!-- TAPPA QUATTRO -->
+<div class="slide-container">
+<div class="bg-default"></div>
+<img class="bg-image" src="https://images.unsplash.com/photo-1701372731412-6a99e97a5e28?q=80&w=1173&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Villasimius" onload="imageLoaded(this)" onerror="imageError(this)">
+<div class="content">
+<div class="top-section">
+<div class="header">
+<div class="badge">Tappa quattro • GIO 25 GIU</div>
+<div class="brand">Saaardegna<span>OnTheRoad</span></div>
+</div>
+<div style="margin-top: 20px;">
+<h2 class="day-title">Costa Sud-Est</h2>
+</div>
+</div>
+<div class="bottom-section">
+<div class="info-card">
+<div class="metrics">
+<div class="m-item"><span class="m-label">KM</span><span class="m-val">150</span></div>
+<div class="m-item"><span class="m-label">DURATA</span><span class="m-val">3h</span></div>
+</div>
+<div class="photo-ref">
+<i class="fa-solid fa-camera-retro"></i>
+<span>Acque cristalline e turchesi a Villasimius - Porto Giunco</span>
+</div>
+<ul class="timeline">
+<li><i class="fa-solid fa-location-dot"></i> Cagliari, Città metropolitana di Cagliari</li>
+<li><i class="fa-solid fa-umbrella-beach"></i> Villasimius, 09049 CA</li>
+<li><i class="fa-solid fa-location-dot"></i> Arbatax, 08048 OG</li>
+</ul>
+</div>
+<a href="https://www.google.it/maps/dir/Hotel+Santa+Gilla,+Via+Ustica,+13,+09012+Capoterra+CA/Villasimius,+09049+CA/Arbatax,+08048+OG" target="_blank" class="maps-btn">
+<i class="fa-solid fa-map-location-dot"></i> Google Maps
+</a>
+</div>
+</div>
+</div>
+<!-- TAPPA CINQUE -->
+<div class="slide-container">
+<div class="bg-default"></div>
+<img class="bg-image" src="https://media.istockphoto.com/id/2278600713/it/foto/arbatax-red-rocks-e-mare-al-tramonto.jpg?s=2048x2048&w=is&k=20&c=qpk7BvdUSW-hc1WN9WkPn02-ukyHZA08fCT8ey6T-wA=" alt="Arbatax Rocce Rosse" onload="imageLoaded(this)" onerror="imageError(this)">
+<div class="content">
+<div class="top-section">
+<div class="header">
+<div class="badge">VEN 26 GIU</div>
+<div class="brand">Saaardegna<span>OnTheRoad</span></div>
+</div>
+<div style="margin-top: 20px;">
+<h2 class="day-title">Da Arbatax verso il rientro</h2>
+</div>
+</div>
+<div class="bottom-section">
+<div class="info-card">
+<div class="metrics">
+<div class="m-item"><span class="m-label">KM</span><span class="m-val">185</span></div>
+<div class="m-item"><span class="m-label">DURATA</span><span class="m-val">2h e 30min</span></div>
+</div>
+<div class="photo-ref">
+<i class="fa-solid fa-camera-retro"></i>
+<span>Le celebri e imponenti Rocce Rosse di Arbatax</span>
+</div>
+<ul class="timeline">
+<li><i class="fa-solid fa-location-dot"></i> Arbatax, 08048 OG</li>
+<li><i class="fa-solid fa-ship"></i> Porto di Olbia, Banchina Isola Bianca, 07026 Olbia OT</li>
+<li><i class="fa-solid fa-anchor"></i> Porto di Civitavecchia, E840, 00053 Civitavecchia RM</li>
+<li><i class="fa-solid fa-location-dot"></i> Bolsena, 01023 VT</li>
+</ul>
+</div>
+<a href="https://www.google.it/maps/dir/Arbatax,+08048+OG/Porto+di+Olbia,+Banchina+Isola+Bianca,+07026+Olbia+OT" target="_blank" class="maps-btn">
+<i class="fa-solid fa-map-location-dot"></i> Google Maps
+</a>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
